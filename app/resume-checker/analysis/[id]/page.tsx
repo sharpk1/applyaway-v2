@@ -65,33 +65,6 @@ export default function ResumeAnalysis() {
       }
     })();
   }, [analysisId]);
-  // useEffect(() => {
-  //   async function fetchAnalysis() {
-  //     try {
-  //       // Try to get ID from sessionStorage first, then URL
-  //       // const id = sessionStorage.getItem("analysisId") || analysisId;
-
-  //       // if (!id) {
-  //       //   router.push("/resume-checker");
-  //       //   return;
-  //       // }
-
-  //       const res = await fetch(`/api/analysis/${analysisId}`);
-  //       if (!res.ok) {
-  //         throw new Error("Failed to load analysis");
-  //       }
-
-  //       const data = await res.json();
-  //       setAnalysis(data);
-  //     } catch (err: any) {
-  //       setError(err.message);
-  //     } finally {
-  //       setLoading(false);
-  //     }
-  //   }
-
-  //   fetchAnalysis();
-  // }, [router, analysisId]);
 
   const getStatusColor = (status: string) => {
     switch (status) {

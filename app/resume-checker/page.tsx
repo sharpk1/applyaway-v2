@@ -101,9 +101,6 @@ export default function ResumeChecker() {
       const form = new FormData();
       form.append("file", selectedFile);
       form.append("userEmail", email);
-      // optionally capture target role / JD
-      // form.append("targetRole", role || "");
-      // form.append("jobDescription", jd || "");
 
       const res = await fetch("/api/analyze", {
         method: "POST",
@@ -130,54 +127,6 @@ export default function ResumeChecker() {
       setSending(false);
     }
   };
-
-  // const handleEmailSubmit = async () => {
-  //   if (!validateEmail(email) || !selectedFile) return;
-
-  //   try {
-  //     setSending(true);
-
-  //     // (Optional) create your report + token here and pass magicLink
-  //     //   const magicLink = `${
-  //     //     process.env.NEXT_PUBLIC_APP_URL ?? ""
-  //     //   }/resume-checker/results`;
-
-  //     const res = await fetch("/api/send-resume-email", {
-  //       method: "POST",
-  //       headers: { "Content-Type": "application/json" },
-  //       body: JSON.stringify({
-  //         to: email,
-  //         //   magicLink, // or omit and let server build it
-  //       }),
-  //     });
-
-  //     if (!res.ok) {
-  //       const j = await res.json().catch(() => ({}));
-  //       throw new Error(j.error || "Failed to send");
-  //     }
-
-  //     // keep your existing UX
-  //     sessionStorage.setItem("resumeFileName", selectedFile.name);
-  //     sessionStorage.setItem("userEmail", email);
-  //     setShowEmailModal(false);
-  //     window.scrollTo(0, 0);
-  //     router.push("/resume-checker/email-sent");
-  //   } catch (e: any) {
-  //     alert(e.message || "Couldn't send email.");
-  //   } finally {
-  //     setSending(false);
-  //   }
-  // };
-
-  //   const handleEmailSubmit = () => {
-  //     if (email && selectedFile) {
-  //       sessionStorage.setItem("resumeFileName", selectedFile.name);
-  //       sessionStorage.setItem("userEmail", email);
-  //       setShowEmailModal(false);
-  //       window.scrollTo(0, 0);
-  //       router.push("/resume-checker/results");
-  //     }
-  //   };
 
   const validateEmail = (email: string) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

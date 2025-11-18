@@ -10,13 +10,6 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 import { Calendar, CheckCircle, Phone } from "lucide-react";
 import LogRocket from "logrocket";
 
@@ -27,7 +20,6 @@ type WaitlistModalProps = {
   onSubmit: (e: React.FormEvent) => void;
   consentChecked: boolean;
   setConsentChecked: (v: boolean) => void;
-  // OPTIONAL: if you want controlled inputs, pass formData + setter here
 };
 
 export function WaitlistModal({
@@ -126,28 +118,6 @@ export function WaitlistModal({
               className="space-y-6 mt-6 !transition-none !animate-none"
               onSubmit={onSubmit}
             >
-              {/* <div className="grid grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <Label htmlFor="firstName">First Name</Label>
-                  <Input
-                    id="firstName"
-                    name="firstName"
-                    placeholder="John"
-                    required
-                    className="border border-gray-300 shadow-sm focus:ring focus:ring-primary focus:border-primary rounded-md"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label htmlFor="lastName">Last Name</Label>
-                  <Input
-                    id="lastName"
-                    name="lastName"
-                    placeholder="Smith"
-                    required
-                    className="border border-gray-300 shadow-sm focus:ring focus:ring-primary focus:border-primary rounded-md"
-                  />
-                </div>
-              </div> */}
               <input
                 type="text"
                 name="website"
@@ -171,60 +141,6 @@ export function WaitlistModal({
                   className="border border-gray-300 shadow-sm focus:ring focus:ring-primary focus:border-primary rounded-md"
                 />
               </div>
-
-              {/* <div className="space-y-2">
-                <Label htmlFor="phone">Phone Number</Label>
-                <Input
-                  id="phone"
-                  name="phone"
-                  type="tel"
-                  placeholder="(555) 123-4567"
-                  required
-                  className="border border-gray-300 shadow-sm focus:ring focus:ring-primary focus:border-primary rounded-md"
-                />
-              </div> */}
-
-              {/* <div className="space-y-2">
-                <Label htmlFor="currentRole">Current Role/Industry</Label>
-                <Input
-                  id="currentRole"
-                  name="currentRole"
-                  placeholder="Software Engineer, Marketing, etc."
-                  required
-                  className="border border-gray-300 shadow-sm focus:ring focus:ring-primary focus:border-primary rounded-md"
-                />
-              </div> */}
-
-              {/* <div className="space-y-2">
-                <Label htmlFor="tier">
-                  Which tier would best suit your job search needs?
-                </Label>
-                <Select name="tier" required>
-                  <SelectTrigger className="border border-gray-300 shadow-sm focus:ring focus:ring-primary focus:border-primary rounded-md">
-                    <SelectValue placeholder="Select your preferred application volume" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem
-                      value="80-applications"
-                      className="hover:bg-gray-100"
-                    >
-                      80 job applications
-                    </SelectItem>
-                    <SelectItem
-                      value="200-applications"
-                      className="hover:bg-gray-100"
-                    >
-                      200 job applications
-                    </SelectItem>
-                    <SelectItem
-                      value="500-applications"
-                      className="hover:bg-gray-100"
-                    >
-                      500+ job applications
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
-              </div> */}
 
               <div className="flex items-start space-x-2">
                 <Checkbox
